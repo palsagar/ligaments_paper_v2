@@ -1,0 +1,307 @@
+==============================================================================
+DISPERSION RELATION CHECKS
+Weber, Oh=0.01: max growth rate 0.3462 at x = 0.700 (wavelength 8.976)
+Exact relation, Oh=1e-6: max 0.3433 at x = 0.697; max |s - Rayleigh inviscid| = 1.55e-06  (expected 0.3433 at 0.697)
+Exact relation, Oh=30, 0.3<x<1: max relative difference from Rayleigh's Stokes-limit formula = 6.26e-04; from Weber = 6.10e-03
+Exact relation, Oh=0.01: max 0.3363 at x = 0.690 (wavelength 9.106)
+Weber minus exact over 0<x<1: max abs 0.0127 at x=0.854; at the peak +0.0099 (+2.93%)
+   x=0.10: Weber 0.0702  exact 0.0702  diff +0.0000 (+0.1%)
+   x=0.30: Weber 0.2010  exact 0.1999  diff +0.0011 (+0.6%)
+   x=0.50: Weber 0.3025  exact 0.2979  diff +0.0046 (+1.5%)
+   x=0.70: Weber 0.3462  exact 0.3362  diff +0.0100 (+3.0%)
+   x=0.80: Weber 0.3299  exact 0.3177  diff +0.0122 (+3.9%)
+   x=0.90: Weber 0.2655  exact 0.2533  diff +0.0122 (+4.8%)
+   x=0.95: Weber 0.1967  exact 0.1867  diff +0.0099 (+5.3%)
+Box modes n=1..15 (x_n, Weber rate, exact rate):
+   1:0.063/0.0443/0.0443  2:0.126/0.0879/0.0878  3:0.188/0.1304/0.1301  4:0.251/0.1711/0.1704  5:0.314/0.2094/0.2081  6:0.377/0.2448/0.2426  7:0.440/0.2764/0.2732  8:0.503/0.3035/0.2989  9:0.565/0.3250/0.3188  10:0.628/0.3398/0.3318  11:0.691/0.3461/0.3363  12:0.754/0.3418/0.3304  13:0.817/0.3233/0.3109  14:0.880/0.2845/0.2719  15:0.942/0.2098/0.1994
+==============================================================================
+CONVERGENCE CHECK on the first 400 ligaments (base case)
+  production nx=2048 dt=0.02 coarse step 0.2: 4527 sites, 0.5 s
+  brute force nx=2048 dt=0.02 every step: 4527 sites, 2.3 s; same number of sites in every ligament; max |dx| 0.00e+00, max |dtau| 0.00e+00, median |dtau| 0.0e+00
+  refined nx=4096 dt=0.01 coarse step 0.1: 4527 sites, 1.4 s; same number of sites in every ligament; max |dx| 1.95e-03, max |dtau| 1.70e-03, median |dtau| 8.4e-06
+  refined nx=8192 dt=0.005 coarse step 0.05: 4527 sites, 4.7 s; same number of sites in every ligament; max |dx| 2.44e-03, max |dtau| 1.68e-03, median |dtau| 1.1e-05
+==============================================================================
+BASE CASE: 20000 ligaments, 25 modes, rms 0.08, seed 12345
+(site search took 21 s; rms of h(x,0) over the sample: 0.0800)
+[1] first pinch time per ligament: mean 8.952  std 0.695  p5=7.831  p50=8.938  p95=10.102   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 11.284  std 0.711  min 9  max 14
+    distribution of the count: 9:0.002  10:0.112  11:0.514  12:0.341  13:0.029  14:0.001
+[3] gap between adjacent sites, in units of 9.02: mean 0.982  std 0.188  p5=0.723  p50=0.954  p95=1.382   (n = 225687)
+    fraction of gaps within 0.25 of 1: 0.8354; within 0.5 of 1: 0.9816
+    fraction of gaps within 0.25 of 2: 0.0001; within 0.5 of 2: 0.0131
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0053;  > 3.5: 0.00000
+    histogram of gap/9.02 (bin lower edge: fraction of all gaps), bin width 0.1
+      0.0:0.0000  0.1:0.0001  0.2:0.0004  0.3:0.0009  0.4:0.0039  0.5:0.0111  0.6:0.0244  0.7:0.0714
+      0.8:0.2139  0.9:0.3031  1.0:0.1738  1.1:0.0746  1.2:0.0436  1.3:0.0347  1.4:0.0311  1.5:0.0123
+      1.6:0.0007  1.7:0.0001  1.8:0.0000  1.9:0.0000  2.0:0.0000  2.1:0.0000  2.2:0.0000  2.3:0.0000
+      2.4:0.0000  2.5:0.0000  2.6:0.0000  2.7:0.0000  2.8:0.0000  2.9:0.0000  3.0:0.0000  3.1:0.0000
+      3.2:0.0000  3.3:0.0000  3.4:0.0000  3.5:0.0000  3.6:0.0000  3.7:0.0000  3.8:0.0000  3.9:0.0000
+    gaps in 0.5..1.5 wavelengths (0.9816 of all): gap/9.02 mean 0.9780 std 0.1738;  D/W mean 1.8709 std 0.1095  p16=1.780 p84=1.969  mode 1.855  FWHM 0.150
+[4] lag = tau_i - later neighbour: mean -1.322  std 4.199  p5=-6.956  p25=-2.809  p50=-1.163  p75=0.406  p95=3.788   (n = 225687)
+    fraction of sites with lag > t:  >0: 0.3056  >0.5: 0.2382  >1: 0.1834  >2: 0.1091  >3: 0.0681  >4.5: 0.0388
+    mean number of sites with tau <= T: T=15: 10.383  T=20: 11.101  T=25: 11.201  T=30: 11.239  T=35: 11.263  T=40: 11.284
+------------------------------------------------------------------------------
+[5] TIME-RESOLVED FRAGMENTS (n = length/9.02 rounded; a ligament with one pinched site is one fragment of length 100)
+T=8: pinched sites per ligament mean 0.087 std 0.304; ligaments with none 0.9191; fragments 1742
+    P(n), n=0..8: 0.0000 0.0431 0.0080 0.0080 0.0063 0.0046 0.0057 0.0063 0.0080   P(n>8) = 0.9099
+    P(n+1)/P(n), n=1..7: 0.187 1.000 0.786 0.727 1.250 1.100 1.273
+    reference, independent necks: P(1) = p = 0.008, constant ratio 1-p = 0.992
+    correlation of successive fragment lengths -0.500; same after shuffling the order inside each ligament -0.500
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.325, height ratio 0.119;  fraction of fragments with D/W > 2.8: 0.9420;  mean length 10.304
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.000 0.000 0.007 0.024 0.007 0.003 0.001 0.000 0.000 0.000 0.000 0.001 0.003 0.001 0.001 0.001 0.001 0.001 0.001 0.002 0.001 0.002 0.001 0.001 0.002 0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.002 0.002 0.001 0.001 0.001 0.002
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.000 0.028 0.015 0.000 0.001 0.004 0.001 0.002 0.002 0.002 0.003 0.001 0.001 0.003 0.001 0.001 0.001 0.001 0.001 0.002 0.003 0.001 0.002 0.001 0.001 0.001 0.002 0.003 0.001 0.003
+T=9: pinched sites per ligament mean 0.832 std 0.967; ligaments with none 0.4641; fragments 16633
+    P(n), n=0..8: 0.0000 0.1695 0.0547 0.0562 0.0483 0.0438 0.0429 0.0417 0.0401   P(n>8) = 0.5030
+    P(n+1)/P(n), n=1..7: 0.322 1.028 0.860 0.907 0.979 0.972 0.962
+    reference, independent necks: P(1) = p = 0.074, constant ratio 1-p = 0.926
+    correlation of successive fragment lengths -0.413; same after shuffling the order inside each ligament -0.409
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.325, height ratio 0.152;  fraction of fragments with D/W > 2.8: 0.7328;  mean length 7.144
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.000 0.002 0.036 0.073 0.040 0.011 0.004 0.002 0.001 0.002 0.005 0.009 0.011 0.005 0.005 0.005 0.008 0.010 0.009 0.008 0.009 0.010 0.009 0.009 0.009 0.010 0.009 0.010 0.010 0.011 0.010 0.010 0.011 0.010 0.012 0.011 0.011 0.013
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.000 0.100 0.067 0.003 0.012 0.020 0.009 0.014 0.016 0.013 0.015 0.013 0.011 0.014 0.012 0.012 0.012 0.011 0.011 0.010 0.011 0.011 0.010 0.011 0.010 0.011 0.011 0.010 0.010 0.011
+T=10: pinched sites per ligament mean 2.783 std 1.651; ligaments with none 0.0673; fragments 55656
+    P(n), n=0..8: 0.0000 0.3603 0.1327 0.1124 0.0832 0.0649 0.0521 0.0420 0.0333   P(n>8) = 0.1191
+    P(n+1)/P(n), n=1..7: 0.368 0.847 0.741 0.780 0.802 0.807 0.791
+    reference, independent necks: P(1) = p = 0.247, constant ratio 1-p = 0.753
+    correlation of successive fragment lengths -0.241; same after shuffling the order inside each ligament -0.236
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.275, height ratio 0.191;  fraction of fragments with D/W > 2.8: 0.4215;  mean length 3.716
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.000 0.012 0.081 0.131 0.078 0.030 0.013 0.007 0.006 0.009 0.018 0.025 0.018 0.012 0.011 0.015 0.020 0.023 0.018 0.015 0.016 0.020 0.019 0.016 0.016 0.017 0.017 0.016 0.016 0.016 0.015 0.014 0.015 0.014 0.014 0.013 0.013 0.013
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.000 0.205 0.138 0.017 0.040 0.036 0.022 0.034 0.034 0.024 0.028 0.026 0.021 0.022 0.021 0.019 0.018 0.017 0.015 0.015 0.014 0.014 0.012 0.012 0.011 0.011 0.011 0.009 0.010 0.009
+T=11: pinched sites per ligament mean 5.293 std 1.888; ligaments with none 0.0032; fragments 105859
+    P(n), n=0..8: 0.0000 0.5470 0.1843 0.1105 0.0642 0.0381 0.0229 0.0136 0.0083   P(n>8) = 0.0111
+    P(n+1)/P(n), n=1..7: 0.337 0.600 0.581 0.593 0.600 0.594 0.612
+    reference, independent necks: P(1) = p = 0.469, constant ratio 1-p = 0.531
+    correlation of successive fragment lengths -0.086; same after shuffling the order inside each ligament -0.077
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.275, height ratio 0.197;  fraction of fragments with D/W > 2.8: 0.1802;  mean length 2.088
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.003 0.030 0.125 0.173 0.108 0.048 0.024 0.016 0.015 0.021 0.033 0.034 0.021 0.014 0.013 0.019 0.026 0.026 0.019 0.016 0.017 0.019 0.016 0.014 0.013 0.014 0.013 0.011 0.011 0.011 0.008 0.007 0.008 0.007 0.006 0.006 0.005 0.004
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.001 0.304 0.202 0.041 0.070 0.043 0.027 0.044 0.036 0.025 0.028 0.022 0.018 0.018 0.015 0.013 0.012 0.010 0.008 0.008 0.007 0.006 0.005 0.005 0.004 0.004 0.003 0.002 0.002 0.002
+T=12: pinched sites per ligament mean 7.453 std 1.728; ligaments with none 0.0001; fragments 149056
+    P(n), n=0..8: 0.0002 0.6951 0.1864 0.0698 0.0282 0.0118 0.0051 0.0020 0.0008   P(n>8) = 0.0006
+    P(n+1)/P(n), n=1..7: 0.268 0.374 0.404 0.419 0.434 0.390 0.389
+    reference, independent necks: P(1) = p = 0.660, constant ratio 1-p = 0.340
+    correlation of successive fragment lengths -0.018; same after shuffling the order inside each ligament -0.014
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.215;  fraction of fragments with D/W > 2.8: 0.0604;  mean length 1.487
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.001 0.009 0.053 0.159 0.197 0.124 0.060 0.034 0.025 0.025 0.033 0.042 0.032 0.018 0.012 0.012 0.017 0.021 0.018 0.012 0.011 0.012 0.012 0.009 0.007 0.007 0.007 0.005 0.004 0.004 0.003 0.003 0.002 0.002 0.002 0.001 0.001 0.001 0.001
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.003 0.386 0.242 0.065 0.088 0.038 0.024 0.036 0.023 0.018 0.017 0.012 0.009 0.008 0.006 0.005 0.004 0.003 0.002 0.002 0.002 0.002 0.001 0.001 0.001 0.000 0.001 0.000 0.000 0.000
+T=13: pinched sites per ligament mean 8.948 std 1.412; ligaments with none 0.0000; fragments 178967
+    P(n), n=0..8: 0.0006 0.8002 0.1546 0.0324 0.0090 0.0024 0.0006 0.0002 0.0001   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.193 0.210 0.277 0.271 0.239 0.288 0.333
+    reference, independent necks: P(1) = p = 0.793, constant ratio 1-p = 0.207
+    correlation of successive fragment lengths +0.010; same after shuffling the order inside each ligament +0.000
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.202;  fraction of fragments with D/W > 2.8: 0.0170;  mean length 1.239
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.001 0.001 0.004 0.018 0.074 0.182 0.209 0.133 0.067 0.040 0.031 0.031 0.040 0.042 0.025 0.013 0.009 0.009 0.012 0.012 0.009 0.006 0.006 0.006 0.005 0.004 0.003 0.002 0.002 0.001 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.001 0.010 0.445 0.264 0.081 0.088 0.028 0.018 0.021 0.011 0.009 0.008 0.005 0.003 0.003 0.002 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=14: pinched sites per ligament mean 9.856 std 1.150; ligaments with none 0.0000; fragments 197117
+    P(n), n=0..8: 0.0016 0.8675 0.1163 0.0118 0.0024 0.0003 0.0001 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.134 0.102 0.201 0.145 0.162 0.091 0.000
+    reference, independent necks: P(1) = p = 0.873, constant ratio 1-p = 0.127
+    correlation of successive fragment lengths +0.049; same after shuffling the order inside each ligament +0.012
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.175, height ratio 0.192;  fraction of fragments with D/W > 2.8: 0.0043;  mean length 1.125
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.001 0.001 0.003 0.007 0.027 0.089 0.195 0.215 0.137 0.070 0.043 0.034 0.035 0.041 0.035 0.018 0.009 0.006 0.005 0.007 0.006 0.003 0.002 0.002 0.002 0.002 0.001 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.002 0.019 0.486 0.273 0.090 0.077 0.018 0.011 0.010 0.004 0.003 0.003 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=16: pinched sites per ligament mean 10.693 std 0.874; ligaments with none 0.0000; fragments 213861
+    P(n), n=0..8: 0.0036 0.9331 0.0621 0.0011 0.0001 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.067 0.018 0.071 0.059 0.000 nan nan
+    reference, independent necks: P(1) = p = 0.948, constant ratio 1-p = 0.052
+    correlation of successive fragment lengths +0.113; same after shuffling the order inside each ligament +0.026
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.125, height ratio 0.162;  fraction of fragments with D/W > 2.8: 0.0002;  mean length 1.037
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.003 0.004 0.007 0.014 0.039 0.106 0.208 0.219 0.138 0.071 0.044 0.035 0.035 0.035 0.020 0.007 0.003 0.002 0.002 0.002 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.003 0.037 0.529 0.276 0.091 0.049 0.007 0.004 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=18: pinched sites per ligament mean 10.981 std 0.792; ligaments with none 0.0000; fragments 219628
+    P(n), n=0..8: 0.0043 0.9568 0.0388 0.0001 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.041 0.002 0.000 nan nan nan nan
+    reference, independent necks: P(1) = p = 0.973, constant ratio 1-p = 0.027
+    correlation of successive fragment lengths +0.133; same after shuffling the order inside each ligament +0.030
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.125, height ratio 0.156;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 1.010
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.003 0.005 0.009 0.018 0.045 0.113 0.213 0.220 0.138 0.071 0.044 0.035 0.034 0.030 0.012 0.003 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.004 0.047 0.545 0.275 0.089 0.034 0.003 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=20: pinched sites per ligament mean 11.101 std 0.768; ligaments with none 0.0000; fragments 222011
+    P(n), n=0..8: 0.0045 0.9668 0.0286 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.030 0.000 0.000 nan nan nan nan
+    reference, independent necks: P(1) = p = 0.984, constant ratio 1-p = 0.016
+    correlation of successive fragment lengths +0.140; same after shuffling the order inside each ligament +0.032
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.125, height ratio 0.153;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 0.999
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.004 0.006 0.010 0.019 0.047 0.116 0.215 0.221 0.137 0.070 0.044 0.035 0.034 0.027 0.008 0.002 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.004 0.052 0.553 0.275 0.088 0.027 0.002 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=40: pinched sites per ligament mean 11.284 std 0.711; ligaments with none 0.0000; fragments 225687
+    P(n), n=0..8: 0.0053 0.9816 0.0131 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.013 0.000 nan nan nan nan nan
+    reference, independent necks: P(1) = p = 1.000, constant ratio 1-p = 0.000
+    correlation of successive fragment lengths +0.123; same after shuffling the order inside each ligament +0.022
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.125, height ratio 0.149;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 0.982
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.005 0.008 0.012 0.022 0.051 0.120 0.218 0.221 0.136 0.069 0.043 0.034 0.033 0.020 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.005 0.061 0.563 0.272 0.086 0.013 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+T=11: fragment length by number m of unpinched necks inside  m=0: fraction 0.555, length/9.02 mean 1.024 sd 0.149, D/W mean 1.902;  m=1: fraction 0.170, length/9.02 mean 1.947 sd 0.309, D/W mean 2.355;  m=2: fraction 0.111, length/9.02 mean 2.910 sd 0.360, D/W mean 2.696;  m=3: fraction 0.065, length/9.02 mean 3.882 sd 0.418, D/W mean 2.969
+T=12: fragment length by number m of unpinched necks inside  m=0: fraction 0.706, length/9.02 mean 1.025 sd 0.163, D/W mean 1.902;  m=1: fraction 0.169, length/9.02 mean 1.888 sd 0.305, D/W mean 2.331;  m=2: fraction 0.072, length/9.02 mean 2.849 sd 0.354, D/W mean 2.677;  m=3: fraction 0.030, length/9.02 mean 3.780 sd 0.418, D/W mean 2.942
+T=14: fragment length by number m of unpinched necks inside  m=0: fraction 0.879, length/9.02 mean 1.013 sd 0.177, D/W mean 1.893;  m=1: fraction 0.102, length/9.02 mean 1.756 sd 0.251, D/W mean 2.277;  m=2: fraction 0.015, length/9.02 mean 2.701 sd 0.362, D/W mean 2.629;  m=3: fraction 0.003, length/9.02 mean 3.558 sd 0.439, D/W mean 2.882
+------------------------------------------------------------------------------
+[6] COMPARISON WITH THE SIMULATION
+mean number of pinched sites = 5.865 at linear-theory time T = 11.237
+   linear theory at T=11.24: pinched sites per ligament mean 5.865 std 1.877; ligaments with none 0.0014; fragments 117301
+    P(n), n=0..8: 0.0000 0.5861 0.1894 0.1031 0.0549 0.0300 0.0167 0.0089 0.0052   P(n>8) = 0.0057
+    P(n+1)/P(n), n=1..7: 0.323 0.545 0.532 0.547 0.557 0.534 0.586
+    reference, independent necks: P(1) = p = 0.520, constant ratio 1-p = 0.480
+    correlation of successive fragment lengths -0.062; same after shuffling the order inside each ligament -0.056
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.201;  fraction of fragments with D/W > 2.8: 0.1412;  mean length 1.888
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.004 0.035 0.135 0.180 0.113 0.051 0.027 0.018 0.017 0.024 0.036 0.034 0.021 0.013 0.013 0.019 0.026 0.025 0.018 0.015 0.016 0.018 0.015 0.012 0.012 0.013 0.010 0.009 0.009 0.009 0.006 0.006 0.006 0.005 0.005 0.004 0.003 0.003
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.001 0.325 0.213 0.047 0.076 0.043 0.027 0.044 0.034 0.024 0.025 0.019 0.016 0.016 0.012 0.011 0.010 0.008 0.006 0.006 0.005 0.005 0.004 0.003 0.003 0.002 0.002 0.001 0.001 0.001
+mean number of pinched sites = 6.935 at linear-theory time T = 11.729
+   linear theory at T=11.73: pinched sites per ligament mean 6.935 std 1.800; ligaments with none 0.0001; fragments 138701
+    P(n), n=0..8: 0.0001 0.6601 0.1901 0.0815 0.0364 0.0172 0.0079 0.0038 0.0016   P(n>8) = 0.0013
+    P(n+1)/P(n), n=1..7: 0.288 0.429 0.447 0.471 0.460 0.479 0.430
+    reference, independent necks: P(1) = p = 0.615, constant ratio 1-p = 0.385
+    correlation of successive fragment lengths -0.029; same after shuffling the order inside each ligament -0.024
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.212;  fraction of fragments with D/W > 2.8: 0.0828;  mean length 1.598
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.001 0.007 0.047 0.152 0.192 0.120 0.057 0.032 0.022 0.022 0.030 0.041 0.034 0.020 0.012 0.013 0.018 0.023 0.021 0.014 0.013 0.013 0.014 0.011 0.008 0.008 0.008 0.007 0.005 0.006 0.005 0.004 0.003 0.003 0.003 0.002 0.002 0.001 0.001
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.002 0.366 0.233 0.059 0.085 0.040 0.026 0.039 0.027 0.020 0.020 0.014 0.011 0.011 0.008 0.007 0.006 0.005 0.003 0.003 0.003 0.002 0.002 0.001 0.001 0.001 0.001 0.001 0.000 0.000
+mean pinched sites at T=12: 7.453, at T=14: 9.856; final (t<=40): 11.284
+to end with 6.935 fragments, a fraction 0.3854 of the 11.284 necks must fail; the fraction of sites with lag > -0.502 equals that
+   all necks pinch except those with lag > -0.50: pinched sites per ligament mean 6.935 std 1.085; ligaments with none 0.0000; fragments 138700
+    P(n), n=0..8: 0.0002 0.4661 0.4488 0.0685 0.0128 0.0027 0.0007 0.0002 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.963 0.153 0.188 0.213 0.239 0.297 0.148
+    correlation of successive fragment lengths -0.064; same after shuffling the order inside each ligament -0.010
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.600;  fraction of fragments with D/W > 2.8: 0.0272;  mean length 1.599
+to end with 5.865 fragments, a fraction 0.4803 of the 11.284 necks must fail; the fraction of sites with lag > -1.051 equals that
+   all necks pinch except those with lag > -1.05: pinched sites per ligament mean 5.865 std 1.342; ligaments with none 0.0001; fragments 117300
+    P(n), n=0..8: 0.0001 0.3636 0.4516 0.1173 0.0397 0.0159 0.0068 0.0028 0.0014   P(n>8) = 0.0008
+    P(n+1)/P(n), n=1..7: 1.242 0.260 0.339 0.400 0.429 0.409 0.492
+    correlation of successive fragment lengths -0.016; same after shuffling the order inside each ligament -0.002
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.775;  fraction of fragments with D/W > 2.8: 0.0892;  mean length 1.890
+   all necks pinch except those with lag > 0.0: pinched sites per ligament mean 7.836 std 0.848; ligaments with none 0.0000; fragments 156716
+    P(n), n=0..8: 0.0003 0.5632 0.4200 0.0165 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.746 0.039 0.000 nan nan nan nan
+    correlation of successive fragment lengths -0.135; same after shuffling the order inside each ligament -0.038
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.496;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 1.415
+   all necks pinch except those with lag > 1.0: pinched sites per ligament mean 9.215 std 1.058; ligaments with none 0.0000; fragments 184301
+    P(n), n=0..8: 0.0029 0.7673 0.2234 0.0064 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.291 0.029 0.000 nan nan nan nan
+    correlation of successive fragment lengths +0.009; same after shuffling the order inside each ligament +0.004
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.274;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 1.203
+   all necks pinch except those with lag > 2.0: pinched sites per ligament mean 10.053 std 0.993; ligaments with none 0.0000; fragments 201055
+    P(n), n=0..8: 0.0038 0.8646 0.1295 0.0021 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.150 0.016 0.000 nan nan nan nan
+    correlation of successive fragment lengths +0.064; same after shuffling the order inside each ligament +0.019
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.175, height ratio 0.191;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 1.103
+Time-resolved test of the neck-failure rule: sites with tau <= T, without the necks that have lag > threshold
+  threshold 0.0: mean number of pinched sites  T=10: 2.690  T=11: 4.857  T=12: 6.420  T=13: 7.255  T=14: 7.619  T=16: 7.810  T=18: 7.833  T=40: 7.836
+   threshold 0.0, T=12: pinched sites per ligament mean 6.420 std 1.285; ligaments with none 0.0001; fragments 128398
+    P(n), n=0..8: 0.0000 0.4918 0.3617 0.0902 0.0327 0.0137 0.0060 0.0023 0.0009   P(n>8) = 0.0007
+    P(n+1)/P(n), n=1..7: 0.735 0.249 0.363 0.419 0.434 0.390 0.389
+    correlation of successive fragment lengths -0.108; same after shuffling the order inside each ligament -0.053
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.275, height ratio 0.420;  fraction of fragments with D/W > 2.8: 0.0701;  mean length 1.727
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.000 0.002 0.024 0.109 0.157 0.099 0.044 0.023 0.015 0.014 0.029 0.058 0.066 0.049 0.034 0.032 0.040 0.046 0.031 0.017 0.014 0.014 0.014 0.010 0.008 0.008 0.008 0.006 0.005 0.005 0.004 0.003 0.002 0.002 0.002 0.002 0.001 0.001 0.001
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.001 0.267 0.185 0.039 0.121 0.099 0.064 0.078 0.035 0.021 0.020 0.013 0.010 0.010 0.007 0.006 0.005 0.004 0.003 0.002 0.002 0.002 0.001 0.001 0.001 0.001 0.001 0.000 0.000 0.000
+   threshold 0.0, T=14: pinched sites per ligament mean 7.619 std 0.883; ligaments with none 0.0000; fragments 152381
+    P(n), n=0..8: 0.0002 0.5487 0.4169 0.0306 0.0031 0.0004 0.0001 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.760 0.073 0.101 0.145 0.162 0.091 0.000
+    correlation of successive fragment lengths -0.139; same after shuffling the order inside each ligament -0.048
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.475;  fraction of fragments with D/W > 2.8: 0.0055;  mean length 1.455
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.000 0.001 0.005 0.032 0.119 0.165 0.105 0.049 0.026 0.018 0.020 0.045 0.078 0.077 0.055 0.039 0.037 0.044 0.041 0.021 0.007 0.004 0.003 0.002 0.001 0.001 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.002 0.295 0.199 0.052 0.162 0.111 0.073 0.071 0.019 0.006 0.004 0.002 0.001 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+   threshold 0.0, T=18: pinched sites per ligament mean 7.833 std 0.846; ligaments with none 0.0000; fragments 156652
+    P(n), n=0..8: 0.0003 0.5628 0.4203 0.0166 0.0000 0.0000 0.0000 0.0000 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.747 0.039 0.000 nan nan nan nan
+    correlation of successive fragment lengths -0.135; same after shuffling the order inside each ligament -0.038
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.495;  fraction of fragments with D/W > 2.8: 0.0000;  mean length 1.415
+    D/W histogram, bins of 0.05 from 1.5 to 3.6 (fraction of fragments): 0.000 0.000 0.001 0.001 0.006 0.034 0.122 0.166 0.105 0.049 0.026 0.019 0.022 0.050 0.082 0.078 0.056 0.039 0.037 0.043 0.037 0.017 0.005 0.002 0.001 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    unrounded length/9.02, bins of 0.25 from 0 to 8: 0.000 0.000 0.004 0.301 0.201 0.057 0.170 0.112 0.073 0.065 0.014 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  threshold -0.5: mean number of pinched sites  T=10: 2.545  T=11: 4.466  T=12: 5.790  T=13: 6.478  T=14: 6.770  T=16: 6.918  T=18: 6.936  T=40: 6.939
+   threshold -0.5, T=12: pinched sites per ligament mean 5.790 std 1.220; ligaments with none 0.0001; fragments 115797
+    P(n), n=0..8: 0.0000 0.3993 0.3885 0.1342 0.0471 0.0183 0.0076 0.0030 0.0011   P(n>8) = 0.0008
+    P(n+1)/P(n), n=1..7: 0.973 0.345 0.351 0.389 0.414 0.391 0.387
+    correlation of successive fragment lengths -0.108; same after shuffling the order inside each ligament -0.055
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.275, height ratio 0.526;  fraction of fragments with D/W > 2.8: 0.1019;  mean length 1.915
+   threshold -0.5, T=14: pinched sites per ligament mean 6.770 std 1.061; ligaments with none 0.0000; fragments 135403
+    P(n), n=0..8: 0.0001 0.4526 0.4451 0.0817 0.0162 0.0033 0.0008 0.0002 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.984 0.184 0.198 0.205 0.228 0.265 0.185
+    correlation of successive fragment lengths -0.084; same after shuffling the order inside each ligament -0.025
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.578;  fraction of fragments with D/W > 2.8: 0.0331;  mean length 1.638
+   threshold -0.5, T=18: pinched sites per ligament mean 6.936 std 1.083; ligaments with none 0.0000; fragments 138721
+    P(n), n=0..8: 0.0002 0.4661 0.4490 0.0684 0.0128 0.0027 0.0006 0.0002 0.0000   P(n>8) = 0.0000
+    P(n+1)/P(n), n=1..7: 0.963 0.152 0.187 0.213 0.239 0.289 0.154
+    correlation of successive fragment lengths -0.065; same after shuffling the order inside each ligament -0.015
+    D/W histogram (bin 0.05): highest bin in 1.7..2.1 at 1.875; highest bin in 2.1..2.6 at 2.225, height ratio 0.600;  fraction of fragments with D/W > 2.8: 0.0271;  mean length 1.598
+==============================================================================
+[7] SENSITIVITY (same random numbers as the base case, rescaled)
+------------------------------------------------------------------------------
+(a) rms 0.02, 25 modes; rms of h(x,0) = 0.0200; t from 0 to 48.0
+(site search took 23 s)
+[1] first pinch time per ligament: mean 13.312  std 0.695  p5=12.214  p50=13.294  p95=14.483   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 11.263  std 0.679  min 9  max 14
+    distribution of the count: 9:0.002  10:0.107  11:0.540  12:0.330  13:0.021
+[3] gap between adjacent sites, in units of 9.02: mean 0.984  std 0.174  p5=0.742  p50=0.962  p95=1.352   (n = 225261)
+    fraction of gaps within 0.25 of 1: 0.8628; within 0.5 of 1: 0.9861
+    fraction of gaps within 0.25 of 2: 0.0000; within 0.5 of 2: 0.0094
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0045;  > 3.5: 0.00000
+    gaps in 0.5..1.5 wavelengths (0.9861 of all): gap/9.02 mean 0.9816 std 0.1622;  D/W mean 1.8741 std 0.1021  p16=1.791 p84=1.960  mode 1.855  FWHM 0.140
+[4] lag = tau_i - later neighbour: mean -1.279  std 4.099  p5=-6.246  p25=-2.526  p50=-1.112  p75=0.231  p95=3.211   (n = 225261)
+    fraction of sites with lag > t:  >0: 0.2862  >0.5: 0.2130  >1: 0.1582  >2: 0.0885  >3: 0.0549  >4.5: 0.0310
+------------------------------------------------------------------------------
+(a) rms 0.005, 25 modes; rms of h(x,0) = 0.0050; t from 0 to 56.0
+(site search took 27 s)
+[1] first pinch time per ligament: mean 17.563  std 0.710  p5=16.444  p50=17.540  p95=18.767   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 11.249  std 0.650  min 9  max 14
+    distribution of the count: 9:0.001  10:0.100  11:0.562  12:0.323  13:0.013
+[3] gap between adjacent sites, in units of 9.02: mean 0.986  std 0.163  p5=0.757  p50=0.968  p95=1.322   (n = 224988)
+    fraction of gaps within 0.25 of 1: 0.8815; within 0.5 of 1: 0.9891
+    fraction of gaps within 0.25 of 2: 0.0000; within 0.5 of 2: 0.0070
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0039;  > 3.5: 0.00000
+    gaps in 0.5..1.5 wavelengths (0.9891 of all): gap/9.02 mean 0.9839 std 0.1529;  D/W mean 1.8761 std 0.0963  p16=1.799 p84=1.953  mode 1.865  FWHM 0.130
+[4] lag = tau_i - later neighbour: mean -1.249  std 4.102  p5=-5.734  p25=-2.336  p50=-1.072  p75=0.115  p95=2.816   (n = 224988)
+    fraction of sites with lag > t:  >0: 0.2698  >0.5: 0.1938  >1: 0.1392  >2: 0.0757  >3: 0.0461  >4.5: 0.0263
+------------------------------------------------------------------------------
+(b) 15 unstable modes, same variance per mode as base (rms 0.062); rms of h(x,0) = 0.0620; t from 0 to 40.0
+(site search took 21 s)
+[1] first pinch time per ligament: mean 8.964  std 0.691  p5=7.854  p50=8.947  p95=10.114   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 11.283  std 0.710  min 9  max 14
+    distribution of the count: 9:0.002  10:0.113  11:0.515  12:0.340  13:0.029  14:0.001
+[3] gap between adjacent sites, in units of 9.02: mean 0.983  std 0.188  p5=0.723  p50=0.954  p95=1.383   (n = 225655)
+    fraction of gaps within 0.25 of 1: 0.8358; within 0.5 of 1: 0.9819
+    fraction of gaps within 0.25 of 2: 0.0001; within 0.5 of 2: 0.0130
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0051;  > 3.5: 0.00000
+    gaps in 0.5..1.5 wavelengths (0.9819 of all): gap/9.02 mean 0.9781 std 0.1736;  D/W mean 1.8710 std 0.1093  p16=1.780 p84=1.969  mode 1.845  FWHM 0.150
+[4] lag = tau_i - later neighbour: mean -1.320  std 4.196  p5=-6.949  p25=-2.801  p50=-1.160  p75=0.405  p95=3.787   (n = 225655)
+    fraction of sites with lag > t:  >0: 0.3054  >0.5: 0.2378  >1: 0.1827  >2: 0.1087  >3: 0.0681  >4.5: 0.0388
+------------------------------------------------------------------------------
+(b') 15 unstable modes, total rms 0.08; rms of h(x,0) = 0.0800; t from 0 to 40.0
+(site search took 21 s)
+[1] first pinch time per ligament: mean 8.140  std 0.696  p5=7.019  p50=8.126  p95=9.297   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 11.294  std 0.717  min 9  max 14
+    distribution of the count: 9:0.003  10:0.112  11:0.509  12:0.345  13:0.032  14:0.001
+[3] gap between adjacent sites, in units of 9.02: mean 0.982  std 0.191  p5=0.718  p50=0.952  p95=1.388   (n = 225871)
+    fraction of gaps within 0.25 of 1: 0.8297; within 0.5 of 1: 0.9811
+    fraction of gaps within 0.25 of 2: 0.0001; within 0.5 of 2: 0.0135
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0054;  > 3.5: 0.00000
+    gaps in 0.5..1.5 wavelengths (0.9811 of all): gap/9.02 mean 0.9771 std 0.1761;  D/W mean 1.8701 std 0.1110  p16=1.778 p84=1.970  mode 1.845  FWHM 0.150
+[4] lag = tau_i - later neighbour: mean -1.344  std 4.355  p5=-7.173  p25=-2.875  p50=-1.174  p75=0.447  p95=3.937   (n = 225871)
+    fraction of sites with lag > t:  >0: 0.3094  >0.5: 0.2435  >1: 0.1887  >2: 0.1140  >3: 0.0717  >4.5: 0.0409
+------------------------------------------------------------------------------
+(c) variance ~ n^-2, same variance at n=11 as base; rms of h(x,0) = 0.2230; t from 0 to 40.0
+(site search took 25 s)
+[1] first pinch time per ligament: mean 7.962  std 0.983  p5=6.277  p50=8.022  p95=9.440   (ligaments with a pinch: 20000/20000)
+[2] pinch sites per ligament: mean 10.915  std 0.736  min 8  max 14
+    distribution of the count: 9:0.019  10:0.252  11:0.532  12:0.190  13:0.007
+[3] gap between adjacent sites, in units of 9.02: mean 1.016  std 0.212  p5=0.704  p50=0.990  p95=1.438   (n = 218298)
+    fraction of gaps within 0.25 of 1: 0.7898; within 0.5 of 1: 0.9663
+    fraction of gaps within 0.25 of 2: 0.0008; within 0.5 of 2: 0.0277
+    fraction of gaps within 0.25 of 3: 0.0000; within 0.5 of 3: 0.0000
+    fraction of gaps < 0.5: 0.0060;  > 3.5: 0.00000
+    gaps in 0.5..1.5 wavelengths (0.9663 of all): gap/9.02 mean 1.0035 std 0.1872;  D/W mean 1.8862 std 0.1180  p16=1.780 p84=2.000  mode 1.875  FWHM 0.190
+[4] lag = tau_i - later neighbour: mean -1.674  std 5.559  p5=-10.178  p25=-3.741  p50=-1.435  p75=0.746  p95=5.549   (n = 218298)
+    fraction of sites with lag > t:  >0: 0.3257  >0.5: 0.2733  >1: 0.2276  >2: 0.1551  >3: 0.1076  >4.5: 0.0664
+------------------------------------------------------------------------------
+Summary. sd = standard deviation; gaps in units of 9.02; 'main' = gaps in 0.5..1.5.
+bandwidth = 1/sqrt(2 |s''| t1)/x_max: relative spectral width of the amplified noise at the mean first-pinch time t1
+case                                                                   t1  sites  gap sd main sd  D/W sd  bandw lag mean lag sd  lag>0  lag>1  lag>2
+exponent p in (width ~ t1^p) between base and (a) rms 0.02, 25 modes: gap sd -0.200, main sd -0.174, D/W sd -0.175 (bandwidth estimate: -0.5)
+exponent p in (width ~ t1^p) between base and (a) rms 0.005, 25 modes: gap sd -0.216, main sd -0.189, D/W sd -0.190 (bandwidth estimate: -0.5)
+base: rms 0.08, 25 modes                                             8.95  11.28  0.1883  0.1738  0.1095  0.203   -1.322  4.199  0.306  0.183  0.109
+(a) rms 0.02, 25 modes                                              13.31  11.26  0.1740  0.1622  0.1021  0.166   -1.279  4.099  0.286  0.158  0.088
+(a) rms 0.005, 25 modes                                             17.56  11.25  0.1628  0.1529  0.0963  0.145   -1.249  4.102  0.270  0.139  0.076
+(b) 15 unstable modes, same variance per mode as base (rms 0.062)    8.96  11.28  0.1878  0.1736  0.1093  0.203   -1.320  4.196  0.305  0.183  0.109
+(b') 15 unstable modes, total rms 0.08                               8.14  11.29  0.1908  0.1761  0.1110  0.213   -1.344  4.355  0.309  0.189  0.114
+(c) variance ~ n^-2, same variance at n=11 as base                   7.96  10.91  0.2117  0.1872  0.1180  0.215   -1.674  5.559  0.326  0.228  0.155

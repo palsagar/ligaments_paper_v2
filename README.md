@@ -10,8 +10,24 @@ ligament from its initial surface noise, its noise amplitude and its Ohnesorge
 number, with no parameter fitted to the simulated ensembles, and a simulation
 campaign that tests that theory on parameter sets it has not seen.
 
-**Status: set-up.** The solver build and one test case work. There are no
-results yet.
+## Status
+
+Planning and set-up are complete. No simulation campaign has run and there are
+no results yet. Work is paused until computing time is available.
+
+- The plan is in [`docs/deeper/2026-11-20-ligaments-paper-v2.md`](docs/deeper/2026-11-20-ligaments-paper-v2.md):
+  the goal, each part of the work with its pass conditions, the assumptions
+  tested so far, and what was left out.
+- The options for computing time are in [`docs/compute-options.md`](docs/compute-options.md).
+
+The next steps, in order:
+
+1. Choose where the campaign runs.
+2. Stage 1 of the plan: check the solver against three published reference
+   cases, measure its numerical noise, run the 200-seed convergence study,
+   and reproduce the headline numbers of the 2024 paper with 2,000 ligaments.
+3. Stage 2: build the theory on the open baseline, commit its predictions,
+   then run the closed parameter sets once.
 
 ## Layout
 
@@ -20,6 +36,7 @@ results yet.
 | `sim/` | Basilisk C cases. `ligament.c` is a prototype: one axisymmetric, periodic, randomly corrugated ligament. |
 | `theory/` | Python models. `linear_check.py` evolves random surfaces with linear Rayleigh–Plateau theory. |
 | `paper/` | LaTeX source of the paper. |
+| `docs/` | The plan, the evidence behind it (benchmark logs, linear-theory results), and the compute options. |
 | `third_party/` | The exact Basilisk source tarball used, with its SHA-256 checksum. |
 | `Makefile` | Entry point for every step. |
 

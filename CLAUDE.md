@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A research project that produces one journal paper: a follow-up to *Statistics of drops generated from ensembles of randomly corrugated ligaments* (Phys. Fluids 36, 112116, 2024). The goal is a theory that predicts the drop-size distribution of a liquid ligament from its initial surface noise, noise amplitude η and Ohnesorge number Oh, with no parameter fitted to simulated ensembles, tested on parameter sets simulated only after the predictions are committed. The repository is public and must rebuild the paper from raw data.
 
-The full plan (goal, parts, pass conditions, tested assumptions, what was left out) is in `docs/deeper/2026-11-20-ligaments-paper-v2.md`. Read it before designing anything. That folder is untracked on purpose, see "Files that must not be committed".
+The full plan (goal, parts, pass conditions, tested assumptions, what was left out) is in `docs/deeper/2026-11-20-ligaments-paper-v2.md`. Read it before designing anything. `docs/compute-options.md` lists where the campaign can run; no route has been chosen.
 
 ## Commands
 
@@ -69,4 +69,3 @@ These are scientific constraints, not style. Breaking one invalidates the paper'
 
 - `ligaments_paper_v1.pdf` (publisher's PDF) and `JFM_Perspective_first_revision-9.pdf` (an unpublished draft by other authors; nothing from it may be quoted or sent to outside services).
 - `v1_review.md`.
-- `docs/deeper/` (the plan and its evidence), private until the author decides to publish it.

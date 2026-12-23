@@ -1,0 +1,179 @@
+== run-L10-s1
+   reached t = 14, steps = 1692, wall = 80.6 s (time -l real: 81.0 s), peak RSS = 61 MiB
+   cells at t=0.1/5/10/last: [8089, 10315, 21346, 21709], max over 0.1-outputs: 24109
+   dt min/max over outputs (t>0): 0.00127885 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.8
+   drops at t=12: 19, t=14: 13
+   volume: start 316.692822, last 316.733288, rel. error last 1.28e-04, max |rel. deviation| 5.32e-03
+   interfacial cells below MAXLEVEL: max fraction 0.44, at last output 2 of 992
+   max Poisson iterations at outputs (mgp.i): 15, solver warnings in log: 0
+   END: level=10 seed=1 steps=1692 wall=80.5688 cells_mean=16632.8 cells_max=24127 updates_per_s=349301 dtmin=0.00110746 mgp_max=17 t_pinch=7.8 vol0=316.6928222 vol=316.7332876 relerr=1.278e-04
+   D/W at t=14 (sorted, 13 drops): 0.040 0.372 0.496 0.640 1.746 1.783 1.916 1.936 1.936 2.041 2.142 2.264 2.334
+== run-L11-s1
+   reached t = 14, steps = 3994, wall = 355.2 s (time -l real: 355.35 s), peak RSS = 118 MiB
+   cells at t=0.1/5/10/last: [8773, 10861, 35788, 37471], max over 0.1-outputs: 43840
+   dt min/max over outputs (t>0): 0.00129417 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 7.5
+   drops at t=12: 19, t=14: 14
+   volume: start 316.295017, last 316.181146, rel. error last -3.60e-04, max |rel. deviation| 6.81e-03
+   interfacial cells below MAXLEVEL: max fraction 0.98, at last output 37 of 1900
+   max Poisson iterations at outputs (mgp.i): 15, solver warnings in log: 0
+   END: level=11 seed=1 steps=3994 wall=355.184 cells_mean=24634.7 cells_max=43858 updates_per_s=277013 dtmin=0.000391547 mgp_max=18 t_pinch=7.5 vol0=316.2950171 vol=316.181146 relerr=-3.600e-04
+   D/W at t=14 (sorted, 14 drops): 0.017 0.058 0.387 0.494 0.643 1.745 1.783 1.915 1.934 1.936 2.038 2.141 2.262 2.332
+== run-L12-s1
+   reached t = 10.8, steps = 6934, wall = 891.6 s (time -l real: 900.02 s), peak RSS = 279 MiB
+   cells at t=0.1/5/10/last: [8872, 10984, 58309, 74824], max over 0.1-outputs: 74824
+   dt min/max over outputs (t>0): 0.000748694 / 0.00416667
+   first pinch-off (first 0.1-output with >1 body): 7.5
+   drops at t=12: None, t=14: None
+   volume: start 316.200809, last 316.098174, rel. error last -3.25e-04, max |rel. deviation| 7.56e-03
+   interfacial cells below MAXLEVEL: max fraction 1.00, at last output 315 of 4024
+   max Poisson iterations at outputs (mgp.i): 11, solver warnings in log: 0
+== run-L10-s1-full
+   reached t = 14, steps = 1649, wall = 76.6 s (time -l real: 77.0 s), peak RSS = 57 MiB
+   cells at t=0.1/5/10/last: [15112, 15829, 23239, 22264], max over 0.1-outputs: 24940
+   dt min/max over outputs (t>0): 0.00259447 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.4
+   drops at t=12: 23, t=14: 15
+   volume: start 316.692822, last 316.662840, rel. error last -9.47e-05, max |rel. deviation| 9.47e-05
+   interfacial cells below MAXLEVEL: max fraction 0.00, at last output 0 of 1042
+   max Poisson iterations at outputs (mgp.i): 7, solver warnings in log: 0
+   END: level=10 seed=1 steps=1649 wall=76.5769 cells_mean=19892.3 cells_max=24997 updates_per_s=428360 dtmin=0.00110746 mgp_max=20 t_pinch=7.4 vol0=316.6928222 vol=316.6628404 relerr=-9.467e-05
+   D/W at t=14 (sorted, 15 drops): 0.036 0.038 0.236 0.379 0.505 0.645 1.746 1.785 1.913 1.930 1.931 2.044 2.145 2.265 2.333
+== run-L11-s1-full
+   reached t = 14, steps = 3867, wall = 413.6 s (time -l real: 413.78 s), peak RSS = 116 MiB
+   cells at t=0.1/5/10/last: [27856, 28645, 42871, 39958], max over 0.1-outputs: 47911
+   dt min/max over outputs (t>0): 0.00140504 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 7.5
+   drops at t=12: 16, t=14: 13
+   volume: start 316.295017, last 316.280995, rel. error last -4.43e-05, max |rel. deviation| 4.43e-05
+   interfacial cells below MAXLEVEL: max fraction 0.00, at last output 0 of 1939
+   max Poisson iterations at outputs (mgp.i): 6, solver warnings in log: 0
+   END: level=11 seed=1 steps=3867 wall=413.611 cells_mean=36067.3 cells_max=47938 updates_per_s=337206 dtmin=0.000391547 mgp_max=25 t_pinch=7.5 vol0=316.2950171 vol=316.2809952 relerr=-4.433e-05
+   D/W at t=14 (sorted, 13 drops): 0.125 0.385 0.506 0.649 1.745 1.784 1.911 1.930 1.930 2.043 2.145 2.265 2.332
+== par4-L11-s1
+   reached t = 14, steps = 3994, wall = 653.3 s (time -l real: 653.56 s), peak RSS = 130 MiB
+   cells at t=0.1/5/10/last: [8773, 10861, 35788, 37471], max over 0.1-outputs: 43840
+   dt min/max over outputs (t>0): 0.00129417 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 7.5
+   drops at t=12: 19, t=14: 14
+   volume: start 316.295017, last 316.181146, rel. error last -3.60e-04, max |rel. deviation| 6.81e-03
+   interfacial cells below MAXLEVEL: max fraction 0.98, at last output 37 of 1900
+   max Poisson iterations at outputs (mgp.i): 15, solver warnings in log: 0
+   END: level=11 seed=1 steps=3994 wall=653.255 cells_mean=24634.7 cells_max=43858 updates_per_s=150616 dtmin=0.000391547 mgp_max=18 t_pinch=7.5 vol0=316.2950171 vol=316.181146 relerr=-3.600e-04
+   D/W at t=14 (sorted, 14 drops): 0.017 0.058 0.387 0.494 0.643 1.745 1.783 1.915 1.934 1.936 2.038 2.141 2.262 2.332
+== par4-L11-s2
+   reached t = 14, steps = 4007, wall = 640.5 s (time -l real: 640.91 s), peak RSS = 130 MiB
+   cells at t=0.1/5/10/last: [8773, 10831, 34489, 38932], max over 0.1-outputs: 43708
+   dt min/max over outputs (t>0): 0.00121446 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 7.3
+   drops at t=12: 12, t=14: 13
+   volume: start 316.296872, last 316.399274, rel. error last 3.24e-04, max |rel. deviation| 6.05e-03
+   interfacial cells below MAXLEVEL: max fraction 0.97, at last output 8 of 1823
+   max Poisson iterations at outputs (mgp.i): 10, solver warnings in log: 0
+   END: level=11 seed=2 steps=4007 wall=640.546 cells_mean=24668.3 cells_max=43828 updates_per_s=154315 dtmin=0.000391547 mgp_max=16 t_pinch=7.3 vol0=316.2968724 vol=316.3992742 relerr=3.238e-04
+   D/W at t=14 (sorted, 13 drops): 0.031 0.425 0.425 0.509 0.719 1.748 1.898 1.996 2.014 2.217 2.236 2.302 2.309
+== par4-L11-s3
+   reached t = 14, steps = 4313, wall = 686.1 s (time -l real: 686.29 s), peak RSS = 120 MiB
+   cells at t=0.1/5/10/last: [8749, 11521, 34996, 40480], max over 0.1-outputs: 44704
+   dt min/max over outputs (t>0): 0.00130237 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 7.3
+   drops at t=12: 20, t=14: 14
+   volume: start 316.293721, last 316.224891, rel. error last -2.18e-04, max |rel. deviation| 5.39e-03
+   interfacial cells below MAXLEVEL: max fraction 0.98, at last output 15 of 1846
+   max Poisson iterations at outputs (mgp.i): 10, solver warnings in log: 0
+   END: level=11 seed=3 steps=4313 wall=686.109 cells_mean=25887.4 cells_max=44782 updates_per_s=162732 dtmin=0.000391547 mgp_max=27 t_pinch=7.3 vol0=316.2937205 vol=316.2248905 relerr=-2.176e-04
+   D/W at t=14 (sorted, 14 drops): 0.009 0.023 0.034 0.439 0.514 1.687 1.828 1.890 1.943 1.974 2.064 2.110 2.237 2.363
+== par4-L11-s4
+   reached t = 14, steps = 4603, wall = 700.1 s (time -l real: 700.28 s), peak RSS = 122 MiB
+   cells at t=0.1/5/10/last: [8959, 11380, 34249, 41635], max over 0.1-outputs: 42721
+   dt min/max over outputs (t>0): 0.000523051 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): 6.8
+   drops at t=12: 18, t=14: 24
+   volume: start 316.295454, last 316.277149, rel. error last -5.79e-05, max |rel. deviation| 5.76e-03
+   interfacial cells below MAXLEVEL: max fraction 1.00, at last output 33 of 1988
+   max Poisson iterations at outputs (mgp.i): 12, solver warnings in log: 0
+   END: level=11 seed=4 steps=4603 wall=700.092 cells_mean=26368.4 cells_max=42826 updates_per_s=173368 dtmin=0.000253899 mgp_max=23 t_pinch=6.8 vol0=316.2954542 vol=316.2771493 relerr=-5.787e-05
+   D/W at t=14 (sorted, 24 drops): 0.014 0.018 0.020 0.022 0.022 0.024 0.032 0.035 0.190 0.316 0.447 0.505 0.651 0.841 1.616 1.670 1.860 1.872 1.895 2.035 2.056 2.066 2.106 2.184
+== par4-L10-s1
+   reached t = 14, steps = 1692, wall = 94.3 s (time -l real: 94.34 s), peak RSS = 63 MiB
+   cells at t=0.1/5/10/last: [8089, 10315, 21346, 21709], max over 0.1-outputs: 24109
+   dt min/max over outputs (t>0): 0.00127885 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.8
+   drops at t=12: 19, t=14: 13
+   volume: start 316.692822, last 316.733288, rel. error last 1.28e-04, max |rel. deviation| 5.32e-03
+   interfacial cells below MAXLEVEL: max fraction 0.44, at last output 2 of 992
+   max Poisson iterations at outputs (mgp.i): 15, solver warnings in log: 0
+   END: level=10 seed=1 steps=1692 wall=94.2583 cells_mean=16632.8 cells_max=24127 updates_per_s=298571 dtmin=0.00110746 mgp_max=17 t_pinch=7.8 vol0=316.6928222 vol=316.7332876 relerr=1.278e-04
+   D/W at t=14 (sorted, 13 drops): 0.040 0.372 0.496 0.640 1.746 1.783 1.916 1.936 1.936 2.041 2.142 2.264 2.334
+== par4-L10-s2
+   reached t = 14, steps = 1655, wall = 89.6 s (time -l real: 89.7 s), peak RSS = 54 MiB
+   cells at t=0.1/5/10/last: [8131, 10240, 21295, 21790], max over 0.1-outputs: 24418
+   dt min/max over outputs (t>0): 0.00379688 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.5
+   drops at t=12: 19, t=14: 20
+   volume: start 316.691987, last 316.735054, rel. error last 1.36e-04, max |rel. deviation| 4.48e-03
+   interfacial cells below MAXLEVEL: max fraction 0.42, at last output 1 of 942
+   max Poisson iterations at outputs (mgp.i): 13, solver warnings in log: 0
+   END: level=10 seed=2 steps=1655 wall=89.6171 cells_mean=16556.8 cells_max=24460 updates_per_s=305763 dtmin=0.00110746 mgp_max=18 t_pinch=7.5 vol0=316.6919872 vol=316.7350545 relerr=1.360e-04
+   D/W at t=14 (sorted, 20 drops): 0.036 0.041 0.051 0.054 0.060 0.062 0.064 0.066 0.087 0.425 0.491 0.734 1.749 1.899 1.997 2.015 2.219 2.234 2.307 2.310
+== par4-L10-s3
+   reached t = 14, steps = 1679, wall = 91.2 s (time -l real: 91.32 s), peak RSS = 60 MiB
+   cells at t=0.1/5/10/last: [8131, 10717, 21052, 22024], max over 0.1-outputs: 23500
+   dt min/max over outputs (t>0): 0.00182955 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.3
+   drops at t=12: 24, t=14: 15
+   volume: start 316.662523, last 316.702512, rel. error last 1.26e-04, max |rel. deviation| 4.52e-03
+   interfacial cells below MAXLEVEL: max fraction 0.45, at last output 0 of 990
+   max Poisson iterations at outputs (mgp.i): 16, solver warnings in log: 0
+   END: level=10 seed=3 steps=1679 wall=91.2391 cells_mean=16432.2 cells_max=23524 updates_per_s=302388 dtmin=0.00110746 mgp_max=16 t_pinch=7.3 vol0=316.6625234 vol=316.7025123 relerr=1.263e-04
+   D/W at t=14 (sorted, 15 drops): 0.040 0.043 0.330 0.372 0.430 0.508 1.688 1.828 1.890 1.944 1.976 2.067 2.111 2.237 2.361
+== par4-L10-s4
+   reached t = 14, steps = 1770, wall = 95.3 s (time -l real: 95.4 s), peak RSS = 61 MiB
+   cells at t=0.1/5/10/last: [8128, 10603, 20419, 23005], max over 0.1-outputs: 23857
+   dt min/max over outputs (t>0): 0.00279769 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 6.8
+   drops at t=12: 23, t=14: 25
+   volume: start 316.672803, last 316.855149, rel. error last 5.76e-04, max |rel. deviation| 4.48e-03
+   interfacial cells below MAXLEVEL: max fraction 0.38, at last output 1 of 1059
+   max Poisson iterations at outputs (mgp.i): 11, solver warnings in log: 0
+   END: level=10 seed=4 steps=1770 wall=95.332 cells_mean=16776.5 cells_max=23899 updates_per_s=311484 dtmin=0.00110746 mgp_max=17 t_pinch=6.8 vol0=316.6728034 vol=316.8551489 relerr=5.758e-04
+   D/W at t=14 (sorted, 25 drops): 0.040 0.045 0.047 0.047 0.048 0.073 0.083 0.112 0.119 0.221 0.308 0.443 0.513 0.652 0.834 1.616 1.670 1.859 1.874 1.896 2.037 2.060 2.068 2.107 2.185
+== rerun-L10-s1
+   reached t = 14, steps = 1692, wall = 76.2 s (time -l real: 76.31 s), peak RSS = 61 MiB
+   cells at t=0.1/5/10/last: [8089, 10315, 21346, 21709], max over 0.1-outputs: 24109
+   dt min/max over outputs (t>0): 0.00127885 / 0.0111111
+   first pinch-off (first 0.1-output with >1 body): 7.8
+   drops at t=12: 19, t=14: 13
+   volume: start 316.692822, last 316.733288, rel. error last 1.28e-04, max |rel. deviation| 5.32e-03
+   interfacial cells below MAXLEVEL: max fraction 0.44, at last output 2 of 992
+   max Poisson iterations at outputs (mgp.i): 15, solver warnings in log: 0
+   END: level=10 seed=1 steps=1692 wall=76.2462 cells_mean=16632.8 cells_max=24127 updates_per_s=369104 dtmin=0.00110746 mgp_max=17 t_pinch=7.8 vol0=316.6928222 vol=316.7332876 relerr=1.278e-04
+   D/W at t=14 (sorted, 13 drops): 0.040 0.372 0.496 0.640 1.746 1.783 1.916 1.936 1.936 2.041 2.142 2.264 2.334
+== omp-L11-s1-t1
+   reached t = 4, steps = 970, wall = 34.2 s (time -l real: 35.02 s), peak RSS = 123 MiB
+   cells at t=0.1/5/10/last: [8773, 10096], max over 0.1-outputs: 27334
+   dt min/max over outputs (t>0): 0.00366327 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): None
+   drops at t=12: None, t=14: None
+   volume: start 316.295017, last 317.338001, rel. error last 3.30e-03, max |rel. deviation| 6.81e-03
+   interfacial cells below MAXLEVEL: max fraction 0.98, at last output 826 of 941
+   max Poisson iterations at outputs (mgp.i): 7, solver warnings in log: 0
+== omp-L11-s1-t4
+   reached t = 0.5, steps = 130, wall = 28.1 s (time -l real: 35.01 s), peak RSS = 111 MiB
+   cells at t=0.1/5/10/last: [8773, 8527], max over 0.1-outputs: 27334
+   dt min/max over outputs (t>0): 0.00366327 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): None
+   drops at t=12: None, t=14: None
+   volume: start 316.295017, last 317.816372, rel. error last 4.81e-03, max |rel. deviation| 4.81e-03
+   interfacial cells below MAXLEVEL: max fraction 0.84, at last output 775 of 919
+   max Poisson iterations at outputs (mgp.i): 3, solver warnings in log: 0
+== omp-L11-s1-t6
+   reached t = 0.2, steps = 58, wall = 26.1 s (time -l real: 35.01 s), peak RSS = 127 MiB
+   cells at t=0.1/5/10/last: [8773, 8722], max over 0.1-outputs: 27334
+   dt min/max over outputs (t>0): 0.00366327 / 0.00419048
+   first pinch-off (first 0.1-output with >1 body): None
+   drops at t=12: None, t=14: None
+   volume: start 316.295017, last 317.515725, rel. error last 3.86e-03, max |rel. deviation| 3.86e-03
+   interfacial cells below MAXLEVEL: max fraction 0.81, at last output 796 of 981
+   max Poisson iterations at outputs (mgp.i): 1, solver warnings in log: 0
